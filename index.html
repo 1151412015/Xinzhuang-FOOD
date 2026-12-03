@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>新莊美食地圖｜輔仁大學輻射圈五大生活區 25 家精選攻略（Google 地圖／街景版）</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Page & Surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-terracotta: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-btn: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #b5893e;
+      --focus: #b84a24;
+
+      /* Data & 5 Zone Identity Tokens */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --zone-1: #b84a24;
+      --zone-1-bg: #f7ebe0;
+      --zone-2: #8c3838;
+      --zone-2-bg: #f5e5e3;
+      --zone-3: #7d5418;
+      --zone-3-bg: #f6eedb;
+      --zone-4: #1d6356;
+      --zone-4-bg: #e1efe9;
+      --zone-5: #43506c;
+      --zone-5-bg: #e8ecf4;
+
+      /* Bespoke Dish Illustration Palette Tokens */
+      --dish-crust: #d98a4c;
+      --dish-crust-deep: #9e5120;
+      --dish-broth: #e8b86d;
+      --dish-broth-rich: #c46e2b;
+      --dish-herb: #497856;
+      --dish-herb-bright: #75a47f;
+      --dish-cream: #fbf4e8;
+      --dish-char: #3a2d28;
+      --dish-meat: #964136;
+      --dish-meat-light: #c96c5a;
+      --dish-gold: #d6a449;
+      --dish-sky: #cfe0ec;
+      --dish-sky-deep: #4e6e87;
+      --dish-taro: #8c7089;
+      --dish-taro-light: #cbbad0;
+      --dish-matcha: #6a8a59;
+      --dish-choco: #59382a;
+
+      /* Fonts (CJK first, then Terracotta display/sans) */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-latin-display: 'Cormorant Garamond', 'Noto Serif TC', serif;
+
+      /* Type Scale (Dashboard/Explorer) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.045);
+      --soft-shadow-raised: 0 10px 28px rgb(38 27 21 / 0.085);
+      --focus-ring-soft: 0 0 0 3px rgb(184 74 36 / 0.14);
+      --selected-ring: 0 0 0 2px rgb(184 74 36 / 0.22);
+      --pin-shadow: 0 3px 8px rgb(38 27 21 / 0.35);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --map-grid-line: rgb(184 74 36 / 0.08);
+      --map-grid-sub: rgb(143 101 36 / 0.05);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Title Block */
+    .hero-header {
+      padding-block: var(--space-lg) var(--space-sm);
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 auto var(--space-sm);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+      font-family: var(--font-headline);
+    }
+    .hero-lede {
+      max-width: 64ch;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) auto var(--space-md);
+      max-width: 780px;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-terracotta);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-latin-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.5rem + 1.4vw, 2.65rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--primary);
+    }
+    .arch-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Filter & Control Bar */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-row-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .text-input, .select-input {
+      height: 44px;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-soft);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-row-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-btn);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .zone-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .filter-pill.is-active .zone-dot {
+      box-shadow: 0 0 0 2px var(--on-primary);
+    }
+
+    .btn-primary, .btn-secondary, .btn-ghost {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--outline-btn);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 14px;
+      font-size: 0.8125rem;
+    }
+
+    /* Interactive Map + Spotlight Workspace */
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .map-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .map-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #xinzhuang-map {
+      width: 100%;
+      height: 490px;
+      min-height: 440px;
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background-color: var(--surface-container);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    #gmap-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .gmap-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .gmap-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .gmap-now {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .gmap-now strong { color: var(--on-surface); }
+    .gmap-pins {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gmap-pin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--surface-paper);
+      color: var(--on-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--pin-shadow);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .gmap-pin:hover { transform: scale(1.12); }
+    .gmap-pin.is-active {
+      transform: scale(1.22);
+      border-color: var(--on-surface);
+    }
+    a.btn-link-reset { text-decoration: none; }
+    .map-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Spotlight & Route Planner Side Panel */
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .spotlight-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-terracotta);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .spotlight-visual {
+      background: var(--surface-container-low);
+      border-bottom: var(--warm-hairline);
+      position: relative;
+      padding: var(--space-sm) var(--space-md) 0;
+    }
+    .spotlight-visual svg {
+      width: 100%;
+      height: 175px;
+      display: block;
+    }
+    .spotlight-body {
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .spotlight-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .spotlight-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .meta-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .spotlight-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .dish-highlight-box {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.88rem;
+    }
+    .dish-highlight-box strong {
+      color: var(--on-primary-container);
+    }
+
+    /* Route Planner Drawer/Panel */
+    .route-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .route-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .route-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .route-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .route-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .route-item.is-visited .route-item-name {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .route-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .route-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .route-item-name {
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .route-empty {
+      padding: var(--space-md);
+      text-align: center;
+      background: var(--surface-paper);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .badge-zone {
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .badge-dish {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      padding: 2px 9px;
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Directory Sections (5 Regions x 25 Cards) */
+    .directory-container {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .zone-section {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .zone-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .zone-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .zone-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .zone-summary {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: 0.9375rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .shop-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .shop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .shop-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: var(--selected-ring), var(--soft-shadow-raised);
+    }
+
+    .shop-illustration {
+      position: relative;
+      background: var(--surface-container-low);
+      border-bottom: var(--warm-hairline);
+      padding: var(--space-sm) var(--space-sm) 0;
+    }
+    .shop-illustration svg {
+      width: 100%;
+      height: 156px;
+      display: block;
+    }
+    .shop-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--warm-hairline);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .shop-body {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .shop-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .shop-name {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .shop-rating {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .shop-address {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .shop-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .shop-dishes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+    .shop-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Appendix Reference Table */
+    .appendix-section {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .appendix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .appendix-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1.5px solid var(--outline);
+      white-space: nowrap;
+    }
+    .appendix-table td {
+      padding: 12px 14px;
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    .table-shop-link {
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      margin: 2px;
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      background-color: var(--primary-container);
+      font-size: 0.84rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .table-shop-link:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .empty-state {
+      background: var(--surface-paper);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .colophon {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* (Leaflet markers removed) */
+    .fju-hub-badge {
+      background: var(--on-surface);
+      color: var(--surface-paper);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 2px solid var(--secondary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .mrt-badge {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    .geo-water-label {
+      color: var(--dish-sky-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+      opacity: 0.78;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .explorer-workspace {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-row-top {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      #xinzhuang-map {
+        height: 360px;
+        min-height: 340px;
+      }
+      .shop-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-kicker">
+        <i data-lucide="compass" width="15" height="15" aria-hidden="true"></i>
+        <span>XINZHUANG CULINARY ATLAS · 輔仁大學輻射圈指南</span>
+      </div>
+      <h1 class="hero-title">新莊美食地圖：<em>五大生活圈</em> 25 家精選攻略</h1>
+      <p class="hero-lede">
+        以輔仁大學為地理輻射中心，串聯 514 巷平價學區食光、廟街百年古早味、新泰路深夜宵夜、中港大排異國餐廳與副都心高空盛宴。自由篩選區域、定位實景座標，並規劃你的專屬吃貨路線。
+      </p>
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆ 5 ZONES × 25 CURATED STOPS ◆</span>
+      </div>
+    </header>
+
+    <!-- Top KPI Arch Cards -->
+    <section class="kpi-grid" aria-label="美食地圖總覽指標">
+      <div class="arch-card is-featured">
+        <div class="arch-label">精選生活圈</div>
+        <div class="arch-value">5</div>
+        <div class="arch-note">涵蓋新莊核心與副都心</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">收錄在地名店</div>
+        <div class="arch-value" id="kpi-visible-count">25</div>
+        <div class="arch-note" id="kpi-visible-note">目前顯示全部 25 家</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">百年與半世紀老店</div>
+        <div class="arch-value">6</div>
+        <div class="arch-note">廟街與輔大歷史傳承</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">我的吃貨路線</div>
+        <div class="arch-value" id="kpi-route-count">0</div>
+        <div class="arch-note" id="kpi-route-note">點擊愛心加入清單</div>
+      </div>
+    </section>
+
+    <!-- Interactive Filter & Search Controls -->
+    <section class="filter-panel" aria-label="篩選與搜尋控制台">
+      <div class="filter-row-top">
+        <div class="field-group">
+          <label class="field-label" for="search-input">
+            <i data-lucide="search" width="14" height="14" aria-hidden="true"></i>
+            搜尋店名、必吃餐點或路名
+          </label>
+          <input id="search-input" class="text-input" type="search" placeholder="例如：牛肉餡餅、芋粿巧、514巷、鐵板燒…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sort-select">
+            <i data-lucide="arrow-up-down" width="14" height="14" aria-hidden="true"></i>
+            排序與檢視方式
+          </label>
+          <select id="sort-select" class="select-input" onchange="handleSortChange(this.value)">
+            <option value="zone">依五大區域分類排序（預設）</option>
+            <option value="distance">依距離輔仁大學由近到遠</option>
+            <option value="routeOnly">只看「我的吃貨路線」已收藏店家</option>
+          </select>
+        </div>
+        <button type="button" class="btn-secondary" onclick="resetAllFilters()">
+          <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+          重設條件
+        </button>
+      </div>
+
+      <div class="pill-row" role="group" aria-label="依區域篩選">
+        <span class="pill-row-label">區域生活圈：</span>
+        <button type="button" class="filter-pill is-active" data-zone="all" onclick="selectZone('all')">全部 5 區 (25)</button>
+        <button type="button" class="filter-pill" data-zone="1" onclick="selectZone('1')">
+          <span class="zone-dot" style="background-color: var(--zone-1);"></span>一、輔大核心 (5)
+        </button>
+        <button type="button" class="filter-pill" data-zone="2" onclick="selectZone('2')">
+          <span class="zone-dot" style="background-color: var(--zone-2);"></span>二、廟街老街 (5)
+        </button>
+        <button type="button" class="filter-pill" data-zone="3" onclick="selectZone('3')">
+          <span class="zone-dot" style="background-color: var(--zone-3);"></span>三、新泰宵夜 (5)
+        </button>
+        <button type="button" class="filter-pill" data-zone="4" onclick="selectZone('4')">
+          <span class="zone-dot" style="background-color: var(--zone-4);"></span>四、中港幸福 (5)
+        </button>
+        <button type="button" class="filter-pill" data-zone="5" onclick="selectZone('5')">
+          <span class="zone-dot" style="background-color: var(--zone-5);"></span>五、副都心園區 (5)
+        </button>
+      </div>
+
+      <div class="pill-row" role="group" aria-label="依料理與情境篩選">
+        <span class="pill-row-label">食光主題：</span>
+        <button type="button" class="filter-pill is-active" data-tag="all" onclick="selectTag('all')">不限主題</button>
+        <button type="button" class="filter-pill" data-tag="老字號" onclick="selectTag('老字號')">百年／半世紀老字號</button>
+        <button type="button" class="filter-pill" data-tag="銅板小吃" onclick="selectTag('銅板小吃')">銅板小吃</button>
+        <button type="button" class="filter-pill" data-tag="深夜宵夜" onclick="selectTag('深夜宵夜')">深夜宵夜</button>
+        <button type="button" class="filter-pill" data-tag="早午餐咖啡" onclick="selectTag('早午餐咖啡')">早午餐・咖啡甜點</button>
+        <button type="button" class="filter-pill" data-tag="聚餐饗宴" onclick="selectTag('聚餐饗宴')">聚餐・鍋物・高空餐酒</button>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Interactive Geographic Map + Live Spotlight & Route Planner -->
+    <section class="explorer-workspace" aria-label="空間方位地圖與精選聚焦">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <div>
+            <h2 class="map-heading">新莊美食 Google 地圖・街景</h2>
+          </div>
+          <div class="pill-row">
+            <div class="gmap-tabs" role="group" aria-label="地圖檢視模式">
+              <button type="button" class="btn-ghost btn-sm gmap-tab" data-gmode="map" aria-pressed="true" onclick="setGmapMode('map')">地圖</button>
+              <button type="button" class="btn-ghost btn-sm gmap-tab" data-gmode="street" aria-pressed="false" onclick="setGmapMode('street')">街景</button>
+              <button type="button" class="btn-ghost btn-sm gmap-tab" data-gmode="area" aria-pressed="false" onclick="setGmapMode('area')">輔大周邊</button>
+            </div>
+            <a id="gmap-open" class="btn-secondary btn-sm btn-link-reset" href="#" target="_blank" rel="noopener">
+              <i data-lucide="external-link" width="14" height="14" aria-hidden="true"></i>
+              在 Google 地圖開啟
+            </a>
+          </div>
+        </div>
+
+        <p class="gmap-now" id="gmap-now" aria-live="polite"></p>
+
+        <div id="xinzhuang-map">
+          <iframe id="gmap-frame" title="Google 地圖與街景" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="map-caption">
+          <div class="gmap-pins" id="gmap-pins" aria-label="快速切換店家"></div>
+          <a id="gmap-route" class="btn-ghost btn-sm btn-link-reset" href="#" target="_blank" rel="noopener" hidden>
+            <i data-lucide="navigation" width="14" height="14" aria-hidden="true"></i>
+            以 Google 地圖導航我的路線
+          </a>
+        </div>
+        <div class="map-caption">
+          <div class="map-legend">
+            <span class="legend-item"><span class="zone-dot" style="background-color: var(--zone-1);"></span>輔大圈</span>
+            <span class="legend-item"><span class="zone-dot" style="background-color: var(--zone-2);"></span>廟街區</span>
+            <span class="legend-item"><span class="zone-dot" style="background-color: var(--zone-3);"></span>新泰宵夜</span>
+            <span class="legend-item"><span class="zone-dot" style="background-color: var(--zone-4);"></span>中港幸福</span>
+            <span class="legend-item"><span class="zone-dot" style="background-color: var(--zone-5);"></span>副都心園區</span>
+          </div>
+          <span>Google 地圖／街景・點編號切換店家</span>
+        </div>
+      </div>
+
+      <aside class="side-column" aria-label="店家詳情聚焦與吃貨路線">
+        <!-- Active Shop Spotlight -->
+        <div class="spotlight-card" id="spotlight-panel">
+          <div class="spotlight-visual" id="spotlight-illustration"></div>
+          <div class="spotlight-body">
+            <div class="spotlight-header">
+              <div>
+                <div id="spotlight-zone-badge" class="badge-zone"></div>
+                <h3 class="spotlight-title" id="spotlight-name">載入中…</h3>
+              </div>
+              <button type="button" id="spotlight-route-btn" class="btn-primary btn-sm" onclick="toggleRouteForSpotlight()">
+                <i data-lucide="bookmark-plus" width="14" height="14" aria-hidden="true"></i>
+                加入路線
+              </button>
+            </div>
+
+            <div class="spotlight-meta" id="spotlight-meta"></div>
+            <p class="spotlight-desc" id="spotlight-desc"></p>
+            <div class="dish-highlight-box" id="spotlight-dishes"></div>
+          </div>
+        </div>
+
+        <!-- Personal Food Route Planner -->
+        <div class="route-card">
+          <div class="route-head">
+            <h3 class="route-title">
+              <i data-lucide="map-pin" width="16" height="16" aria-hidden="true"></i>
+              我的新莊吃貨路線
+            </h3>
+            <div class="pill-row">
+              <button type="button" class="btn-secondary btn-sm" onclick="exportRouteText()">
+                <i data-lucide="download" width="13" height="13" aria-hidden="true"></i>
+                匯出行程
+              </button>
+              <button type="button" id="btn-clear-route" class="btn-secondary btn-sm" onclick="clearRouteConfirmed(this)">
+                清空
+              </button>
+            </div>
+          </div>
+          <div id="route-feedback" class="arch-note" aria-live="polite"></div>
+          <div id="route-list-container"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Main 5 Zones x 25 Shops Card Directory -->
+    <section class="directory-container" id="directory-container" aria-label="五大生活圈 25 家精選店家名錄"></section>
+
+    <!-- Appendix Quick Comparison Table -->
+    <section class="appendix-section" aria-label="五大區域必吃店家快速對照表">
+      <div>
+        <div class="hero-kicker" style="margin-bottom: 2px;">APPENDIX · QUICK INDEX</div>
+        <h2 class="map-heading">附錄：5 大區域必吃店家快速對照表</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="appendix-table">
+          <thead>
+            <tr>
+              <th>區域分類</th>
+              <th>地理涵蓋範圍</th>
+              <th>精選 5 大必吃店家（點擊立即定位）</th>
+            </tr>
+          </thead>
+          <tbody id="appendix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Colophon / Sources -->
+    <footer class="colophon">
+      <div>
+        <strong>資料來源：</strong>《新莊美食地圖：輔仁大學核心區域分類指南》（五大區域與 25 家精選名店架構），並補充彙整自聯合新聞網旅遊頻道、食尚玩家、達浪的日常手札、熱血台中及 GOMAJI 夠麻吉之公開營業資訊。
+      </div>
+      <div>
+        地圖與街景由 Google 提供：地圖以店名與地址定位，街景以座標定位（可能與門口略有落差）；營業資訊請以 Google 地圖與店家公告為準。
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const FJU_CENTER = { lat: 25.0358, lng: 121.4325 };
+
+    const ZONES = [
+      {
+        id: '1',
+        code: 'ZONE 01',
+        name: `輔大核心生活圈`,
+        shortName: `輔大核心`,
+        geoRange: `捷運輔大站 / 514巷 / 中正路週邊`,
+        summary: `圍繞輔仁大學校區與學生日常動線，涵蓋 514 巷美食街、捷運站出口及中正路沿線，主打學生平價美食、不限時手作咖啡與大型聚餐名店。`,
+        colorVar: `--zone-1`,
+        bgVar: `--zone-1-bg`
+      },
+      {
+        id: '2',
+        code: 'ZONE 02',
+        name: `廟街老街與歷史聚落區`,
+        shortName: `廟街老街`,
+        geoRange: `輔大東南方 / 捷運新莊站 / 新莊廟街與第一市場`,
+        summary: `沿中正路往東南延伸至新莊舊市區，包含新莊廟街、慈祐宮廟前與第一公有市場周邊，集結傳承半世紀至百年的古早味歷史美食。`,
+        colorVar: `--zone-2`,
+        bgVar: `--zone-2-bg`
+      },
+      {
+        id: '3',
+        code: 'ZONE 03',
+        name: `新泰路與體育館宵夜區`,
+        shortName: `新泰宵夜`,
+        geoRange: `輔大東北側 / 新泰路 / 公園路與新莊體育館`,
+        summary: `延伸至新泰路商圈與新莊體育館周邊，匯集銅板炭烤串燒、滾燙加熱滷味、台式深夜食堂與質感鮮奶茶飲，是新莊夜貓族最愛的宵夜聚落。`,
+        colorVar: `--zone-3`,
+        bgVar: `--zone-3-bg`
+      },
+      {
+        id: '4',
+        code: 'ZONE 04',
+        name: `中港大排與幸福路生活區`,
+        shortName: `中港幸福`,
+        geoRange: `輔大正北方 / 捷運幸福站 / 中港路 / 福樂街`,
+        summary: `涵蓋幸福路商圈、中港大排親水廊道及思源路，主打老宅義式料理、巷弄隱藏家常菜、高 CP 值澎派火鍋與莊園風餐酒館。`,
+        colorVar: `--zone-4`,
+        bgVar: `--zone-4-bg`
+      },
+      {
+        id: '5',
+        code: 'ZONE 05',
+        name: `副都心與新北產業園區`,
+        shortName: `副都心園區`,
+        geoRange: `輔大遠端東北 / 宏匯廣場 / 晶冠廣場 / 機捷園區站`,
+        summary: `涵蓋新莊副都心、宏匯廣場周邊及機捷新北產業園區站，集結 38 樓頂級高空鐵板燒、森林系溫室咖啡、潮流美墨早午餐與爆汁銅板餡餅。`,
+        colorVar: `--zone-5`,
+        bgVar: `--zone-5-bg`
+      }
+    ];
+
+    const SHOPS = [
+      // ZONE 1
+      {
+        id: 1,
+        zoneId: `1`,
+        name: `老日香餅舖`,
+        address: `新北市新莊區中正路514巷53弄41號`,
+        phone: `02-8992-1216`,
+        hours: `週二–週日 12:30–18:00（週一休）`,
+        rating: `4.5`,
+        lat: 25.0372,
+        lng: 121.4342,
+        categoryTags: [`老字號`, `銅板小吃`],
+        dishCaption: `百年傳統水蒸元寶綠豆糕 & 壽桃糕`,
+        description: `1923 年開業至今近百年的傳統水蒸糕點老店，嚴選純綠豆粉與白米粉製作、不加人工香料，全素可食且低糖低脂帶微微 Q 度，是老新莊人逢年過節必買伴手禮。`,
+        dishes: [`元寶綠豆招財糕（綠豆/抹茶/可可）`, `壽桃糕（紅豆黑棗棗泥內餡）`, `心願糕`],
+        illustration: `steam_cake`
+      },
+      {
+        id: 2,
+        zoneId: `1`,
+        name: `工寓咖啡 café industry`,
+        address: `新北市新莊區中正路593號（捷運輔大站2號出口）`,
+        phone: `—`,
+        hours: `不限時・提供 Wi-Fi 與插座（含 USB 座）`,
+        rating: `—`,
+        lat: 25.0334,
+        lng: 121.4348,
+        categoryTags: [`早午餐咖啡`],
+        dishCaption: `濃厚綿密熔岩布朗尼 & 工業風手沖咖啡`,
+        description: `距離捷運輔大站 2 號出口步行約 3 分鐘，採美式工業風裝潢，兼具 Wi-Fi、插座與不限時三大優點。主打百元有找的高 CP 值手作甜點，是輔大學生討論報告與上班族的秘密基地。`,
+        dishes: [`熔岩布朗尼`, `提拉米蘇`, `焦糖布丁`],
+        illustration: `industrial_cafe`
+      },
+      {
+        id: 3,
+        zoneId: `1`,
+        name: `客棧早餐 晚宵夜 輔大店`,
+        address: `新北市新莊區中正路514巷85號1樓`,
+        phone: `—`,
+        hours: `跨足早午餐至深夜宵夜（營業至凌晨 03:00）`,
+        rating: `—`,
+        lat: 25.0365,
+        lng: 121.4335,
+        categoryTags: [`深夜宵夜`, `早午餐咖啡`, `銅板小吃`],
+        dishCaption: `極黑竹炭厚切肉排堡 & 熱騰騰鍋燒意麵`,
+        description: `隱身輔大 514 巷的人氣據點，從清晨陪伴學生一路到凌晨三點。視覺滿分的竹炭漢堡夾入厚實肉排與濃郁起司，配上一碗湯頭溫潤的鍋燒意麵，瞬間療癒深夜飢餓。`,
+        dishes: [`極黑竹炭堡系列`, `經典鍋燒意麵／雞絲麵`, `酥皮蛋餅與薯餅炸物`],
+        illustration: `charcoal_burger`
+      },
+      {
+        id: 4,
+        zoneId: `1`,
+        name: `雞+酒 輔大店`,
+        address: `新北市新莊區中正路514巷35號`,
+        phone: `—`,
+        hours: `午晚餐與聚餐時段`,
+        rating: `—`,
+        lat: 25.0352,
+        lng: 121.4345,
+        categoryTags: [`深夜宵夜`, `聚餐饗宴`],
+        dishCaption: `韓式水梨烤肉醬・甘醬洋釀無骨炸雞`,
+        description: `藏身 514 巷的平價韓式炸雞聚餐首選，外皮炸得金黃酥脆、咬下鮮嫩多汁，學生族群課後相約吃炸雞小酌的人氣名店。`,
+        dishes: [`甘醬洋釀無骨炸雞（韓式水梨烤肉醬調製）`],
+        illustration: `korean_chicken`
+      },
+      {
+        id: 5,
+        zoneId: `1`,
+        name: `天賜良緣大飯店`,
+        address: `新北市新莊區中正路542號（正對輔仁大學附近）`,
+        phone: `—`,
+        hours: `婚宴、尾牙春酒預約制會館`,
+        rating: `—`,
+        lat: 25.0342,
+        lng: 121.4368,
+        categoryTags: [`聚餐饗宴`],
+        dishCaption: `挑高旋轉樓梯宴會廳 & 澎湃合菜桌席`,
+        description: `挑高氣派的婚宴與大型會館，擁有醒目大紅氛圍與旋轉樓梯，正對面設有兩個大型特約平面停車場，成為新莊公司行號尾牙春酒、喜宴與家族大型聚餐的首選地標。`,
+        dishes: [`尾牙春酒大型合菜`, `家族喜宴桌菜`],
+        illustration: `banquet_hall`
+      },
+
+      // ZONE 2
+      {
+        id: 6,
+        zoneId: `2`,
+        name: `新莊牛肉大王`,
+        address: `新北市新莊區新莊路178之1號（新莊老街）`,
+        phone: `02-2993-7782`,
+        hours: `週一–週日 11:30–15:00、17:30–20:30`,
+        rating: `4.0`,
+        lat: 25.0348,
+        lng: 121.4545,
+        categoryTags: [`老字號`, `聚餐饗宴`],
+        dishCaption: `清燉清甜牛腩鍋 & 膠質南瓜燉牛尾`,
+        description: `擁有 50 多年歷史的全牛料理老店（現亦稱新樁牛），從路邊攤起家。鎮店牛腩鍋看似濃郁實為清甜不油膩的清燉湯頭，滿載軟嫩牛腩、大白菜與凍豆腐，老饕必再加點牛肉片與烏龍麵。`,
+        dishes: [`鎮店清燉牛腩鍋`, `南瓜燉牛尾`, `現切牛肉片與小炒`],
+        illustration: `beef_pot`
+      },
+      {
+        id: 7,
+        zoneId: `2`,
+        name: `老順香糕餅店`,
+        address: `新北市新莊區新莊路341號（新莊廟街）`,
+        phone: `02-2992-1639`,
+        hours: `週一–週日 09:00–21:00`,
+        rating: `—`,
+        lat: 25.0336,
+        lng: 121.4518,
+        categoryTags: [`老字號`, `銅板小吃`],
+        dishCaption: `一袋50元台式貝果「鹹光餅」& 金牌鳳梨酥`,
+        description: `新莊廟街最具代表性的百年烘焙老店，走進店內即被濃厚餅香包圍。鹹光餅過去是便於攜帶串起的傳統點心，越嚼越香；扁平如金牌的傳統鳳梨酥更是連白種元都青睞的懷舊滋味。`,
+        dishes: [`鹹光餅（一袋 50 元）`, `全台最老金牌鳳梨酥（一顆 16 元）`],
+        illustration: `shao_cake`
+      },
+      {
+        id: 8,
+        zoneId: `2`,
+        name: `阿瑞官粿店`,
+        address: `新北市新莊區新莊路49號`,
+        phone: `—`,
+        hours: `早市起販售，滷雞胗常於上午 9 點前秒殺`,
+        rating: `—`,
+        lat: 25.0368,
+        lng: 121.4582,
+        categoryTags: [`老字號`, `銅板小吃`],
+        dishCaption: `飽滿芋頭角芋粿巧 & 蘿蔔絲草仔粿`,
+        description: `傳承四代的百年製粿名店，連新莊在地人都大力推薦。芋粿巧藏有瘦肉丁、鬆軟芋頭角與油蔥酥，外皮軟 Q 帶勁；限量古早味滷雞胗更是早鳥才搶得到的秒殺夢幻逸品。`,
+        dishes: [`古早味芋粿巧`, `滿滿蘿蔔絲草仔粿`, `秒殺古早味滷雞胗`],
+        illustration: `taro_kueh`
+      },
+      {
+        id: 9,
+        zoneId: `2`,
+        name: `林記炭燒臭豆腐`,
+        address: `新北市新莊區新莊路317-1號（新莊廟街）`,
+        phone: `0939-331-229`,
+        hours: `週一–週日 16:00–00:00（約 50–80 元）`,
+        rating: `—`,
+        lat: 25.0338,
+        lng: 121.4525,
+        categoryTags: [`老字號`, `銅板小吃`, `深夜宵夜`],
+        dishCaption: `藥膳烤肉醬炭燒臭豆腐佐新鮮蘋果切片`,
+        description: `隱藏在廟街 30 年的排隊重口味老店，顛覆一般對臭豆腐的印象。炭火烤到外酥內嫩帶汁水，刷上鹹香藥膳烤肉醬，並搭配爽脆清甜的新鮮蘋果片一同入口，瞬間解膩驚豔。`,
+        dishes: [`藥膳炭烤臭豆腐配新鮮蘋果切片`],
+        illustration: `charcoal_tofu`
+      },
+      {
+        id: 10,
+        zoneId: `2`,
+        name: `古早味鹹圓仔湯`,
+        address: `新北市新莊區新莊路317號（慈祐宮廟前）`,
+        phone: `02-2994-4093`,
+        hours: `週一–週日 11:00–21:00`,
+        rating: `3.9`,
+        lat: 25.0341,
+        lng: 121.4528,
+        categoryTags: [`老字號`, `銅板小吃`],
+        dishCaption: `現煮手工鹹湯圓 & 酥脆火燒蝦虎皮蝦捲`,
+        description: `在慈祐宮廟前經營超過一甲子的懷舊小攤，從外皮到豬肉內餡全由店家純手工自製。現點現煮的鹹湯圓滑溜多汁而不膩口，再切一條火燒蝦魚漿製成的虎皮蝦捲沾特調醬汁最對味。`,
+        dishes: [`手工現煮鹹湯圓`, `虎皮蝦捲（佐特調醬汁）`],
+        illustration: `tangyuan_roll`
+      },
+
+      // ZONE 3
+      {
+        id: 11,
+        zoneId: `3`,
+        name: `品都串燒 新莊店`,
+        address: `新北市新莊區公園路128號（新莊體育館對面）`,
+        phone: `—`,
+        hours: `每日 17:30–00:00`,
+        rating: `—`,
+        lat: 25.0412,
+        lng: 121.4486,
+        categoryTags: [`銅板小吃`, `深夜宵夜`],
+        dishCaption: `20–30元銅板串燒・豬肉蔥捲與酥脆雞皮`,
+        description: `新莊體育館對面的超人氣深夜排隊攤，遠遠便能聞到迷人炭烤醬香。每串多落在 20 至 30 元銅板價，冰櫃前隨意夾滿整籃也不傷荷包，獨門刷醬讓平價串燒吃出居酒屋水準。`,
+        dishes: [`豬肉蔥捲`, `招牌酥脆雞皮`, `吸醬甜不辣與米血`],
+        illustration: `skewers`
+      },
+      {
+        id: 12,
+        zoneId: `3`,
+        name: `鬧天Lu加熱滷味 新泰店`,
+        address: `新北市新莊區新泰路170號（捷運新莊站步行約10分）`,
+        phone: `02-2997-8889`,
+        hours: `18:30–01:30（週四公休）`,
+        rating: `—`,
+        lat: 25.0398,
+        lng: 121.4465,
+        categoryTags: [`深夜宵夜`, `銅板小吃`],
+        dishCaption: `獨門不死鹹滷湯・滷水餃、蛋白與小豆皮`,
+        description: `營業至凌晨一點半的排隊加熱滷味，採自助夾取與現場叫號。獨門滷汁熬煮出恰到好處的鹹香溫潤感，讓看似平凡的水餃與豆製品吸飽滿滿湯汁精華，越吃越涮嘴。`,
+        dishes: [`爆香滷水餃`, `清爽滷蛋白`, `Q彈小豆皮`],
+        illustration: `luwei_bowl`
+      },
+      {
+        id: 13,
+        zoneId: `3`,
+        name: `深夜未歸 新莊店`,
+        address: `新北市新莊區新泰路上（近新泰中正路口）`,
+        phone: `—`,
+        hours: `夜晚一路營業至凌晨`,
+        rating: `—`,
+        lat: 25.0378,
+        lng: 121.4472,
+        categoryTags: [`深夜宵夜`, `銅板小吃`],
+        dishCaption: `牛肉炒泡麵・花生醬牛肉堡・剝皮辣椒蛋餅`,
+        description: `外觀像台式早餐店卻專攻夜貓市場的複合式深夜食堂！從蛋餅、蔥抓餅、漢堡到鐵板麵、炒泡麵與粥品一應俱全，銅板到百元左右的親民價格，半夜嘴饞或想吃飽都能一次滿足。`,
+        dishes: [`牛肉炒泡麵`, `花生醬牛肉堡`, `剝皮辣椒蛋餅`, `勁辣雞蔥抓餅`],
+        illustration: `night_diner`
+      },
+      {
+        id: 14,
+        zoneId: `3`,
+        name: `柒息地 串燒居酒屋 新莊中華店`,
+        address: `新北市新莊區中華路二段105號`,
+        phone: `02-2277-7772`,
+        hours: `晚餐與宵夜小酌時段`,
+        rating: `5.0`,
+        lat: 25.0445,
+        lng: 121.4512,
+        categoryTags: [`深夜宵夜`, `聚餐饗宴`, `銅板小吃`],
+        dishCaption: `19元起平價串燒・私房烤肉神醬`,
+        description: `人氣連鎖平價串燒居酒屋品牌，串燒最低只要 19 元起！靈魂特色在於刷上店家熬煮的「私房烤肉神醬」，搭配多道柒息地私房下酒菜，是上班族下班小酌聚會的首選。`,
+        dishes: [`19元起神醬串燒`, `柒息地私房菜`, `微醺生啤特調`],
+        illustration: `izakaya_grill`
+      },
+      {
+        id: 15,
+        zoneId: `3`,
+        name: `微胖手作茶飲 新泰店`,
+        address: `新北市新莊區新泰路上`,
+        phone: `—`,
+        hours: `午茶至晚間手搖時段`,
+        rating: `—`,
+        lat: 25.0422,
+        lng: 121.4458,
+        categoryTags: [`早午餐咖啡`, `銅板小吃`],
+        dishCaption: `醇厚鮮奶特調・桂花系列與季節芒果冰沙`,
+        description: `新莊高水準質感手搖飲料店，堅持選用純鮮乳搭配嚴選茶葉新鮮現沖，茶韻醇厚與奶香交融口齒留香，配料加好加滿更顯療癒。`,
+        dishes: [`經典鮮奶特調`, `桂花系列茶飲`, `季節限定芒果冰沙`],
+        illustration: `craft_tea`
+      },
+
+      // ZONE 4
+      {
+        id: 16,
+        zoneId: `4`,
+        name: `禾多義式餐廳`,
+        address: `新北市新莊區頭前國中旁（捷運幸福站步行約10分）`,
+        phone: `—`,
+        hours: `早午餐與午晚餐時段`,
+        rating: `—`,
+        lat: 25.0502,
+        lng: 121.4578,
+        categoryTags: [`早午餐咖啡`, `聚餐饗宴`],
+        dishCaption: `老校長宿舍改建・海膽干貝鮮蝦義大利麵`,
+        description: `由老校長宿舍改建而成的寵物友善老屋餐廳，保留溫暖歲月感並融入光感輕工業風與戶外花園，在新莊巷弄裡築起一片靜謐悠閒的用餐風景。`,
+        dishes: [`海膽風味干貝鮮蝦義大利麵`, `酪梨鮮蝦早午餐`],
+        illustration: `pasta_garden`
+      },
+      {
+        id: 17,
+        zoneId: `4`,
+        name: `家食心地`,
+        address: `新北市新莊區福樂街156巷14弄3號`,
+        phone: `0919-248-542`,
+        hours: `週日–週五 10:30–14:00、16:00–20:30（週六休）`,
+        rating: `—`,
+        lat: 25.0518,
+        lng: 121.4522,
+        categoryTags: [`銅板小吃`],
+        dishCaption: `芋頭米粉湯 & 白斬玉米雞・魯肉飯配爆漿蛋`,
+        description: `隱身福樂街深巷、連許多新莊人都不一定知道的超低調小店，由老闆夫妻親自掌廚。濃郁綿軟的芋頭米粉湯與皮黃肉嫩的白斬玉米雞令人念念不忘，內行必點魯肉飯配半熟荷包蛋。`,
+        dishes: [`芋頭米粉湯`, `白斬玉米雞`, `魯肉飯配爆漿荷包蛋`, `胡麻青花菜`],
+        illustration: `taro_noodle`
+      },
+      {
+        id: 18,
+        zoneId: `4`,
+        name: `富富鍋物 / 初殿鍋物`,
+        address: `初殿：中港路280號（02-2996-3398）／ 富富：中港路489號1樓（02-2996-9568）`,
+        phone: `02-2996-9568`,
+        hours: `午晚餐鍋物時段（初殿平日 299 元起）`,
+        rating: `5.0`,
+        lat: 25.0478,
+        lng: 121.4515,
+        categoryTags: [`聚餐饗宴`],
+        dishCaption: `30oz雙人暴富餐・熊起士牛奶鍋・60種自助吧`,
+        description: `中港路兩大高 CP 值鍋物代表！富富鍋物主打 30oz 震撼大肉盤與超萌熊起士牛奶鍋；初殿鍋物平日 299 元起即享 60 種自助吧、滷肉飯與 Niseko 冰淇淋吃到飽，朋友家庭聚餐零失誤。`,
+        dishes: [`富富 30oz 雙人暴富餐 & 熊起士牛奶鍋`, `初殿 60 種自助吧吃到飽 & 招牌滷肉飯`],
+        illustration: `hotpot_feast`
+      },
+      {
+        id: 19,
+        zoneId: `4`,
+        name: `村餐酒館 Village Bistro`,
+        address: `新北市新莊區思源路311號1樓（捷運幸福站旁）`,
+        phone: `02-8992-2166`,
+        hours: `晚間微醺聚餐時段`,
+        rating: `4.8`,
+        lat: 25.0496,
+        lng: 121.4596,
+        categoryTags: [`聚餐饗宴`, `深夜宵夜`],
+        dishCaption: `莊園田園創意料理 & 草本系列特色調酒`,
+        description: `緊鄰捷運幸福站的莊園田園風網美餐酒館，由深耕餐飲界多年的專業主廚與調酒師攜手坐鎮，將草本香氛融入特調與創意佳餚中，營造城市裡的悠閒微醺角落。`,
+        dishes: [`田園風格創意料理`, `草本系列特色調酒`, `無酒精特調與炸物甜點`],
+        illustration: `bistro_cocktail`
+      },
+      {
+        id: 20,
+        zoneId: `4`,
+        name: `EGG BUN Breakfast Sandwich & Espresso`,
+        address: `新北市新莊區思源路115號1樓`,
+        phone: `02-2990-0660`,
+        hours: `早午餐與咖啡時段`,
+        rating: `4.7`,
+        lat: 25.0458,
+        lng: 121.4602,
+        categoryTags: [`早午餐咖啡`],
+        dishCaption: `極簡美學奶油滑蛋厚吐司三明治 & 義式濃縮`,
+        description: `以極簡純粹的空間語彙傳遞「快速慢食」的生活儀式感，用一份熱壓金黃、夾滿蓬鬆滑蛋的精緻三明治與香醇 Espresso，開啟充滿質感的新莊早晨。`,
+        dishes: [`精緻輕食三明治（Breakfast Sandwich）`, `精選 Espresso 與手沖咖啡`],
+        illustration: `egg_bun`
+      },
+
+      // ZONE 5
+      {
+        id: 21,
+        zoneId: `5`,
+        name: `旨醞 鐵板料理`,
+        address: `新北市新莊區思源路555號38樓（宏匯廣場旁）`,
+        phone: `—`,
+        hours: `午晚餐預約制鐵板燒`,
+        rating: `—`,
+        lat: 25.0598,
+        lng: 121.4508,
+        categoryTags: [`聚餐饗宴`],
+        dishCaption: `38 樓高空天際線景觀・主廚頂級鐵板海陸饗宴`,
+        description: `饗賓集團旗下頂級高空鐵板燒品牌，坐落於 38 樓高空擁有遼闊挑高視野。主廚現場演繹精緻海陸鐵板料理，質感與性價比兼具，是新莊約會慶生的夢幻殿堂。`,
+        dishes: [`高空景觀頂級海陸鐵板燒套餐`],
+        illustration: `sky_teppan`
+      },
+      {
+        id: 22,
+        zoneId: `5`,
+        name: `D'or caf'e 兜咖啡`,
+        address: `新北市新莊區五工路66號1樓（晶冠廣場內，捷運新北產業園區站1號出口）`,
+        phone: `—`,
+        hours: `午茶與全天咖啡時段`,
+        rating: `—`,
+        lat: 25.0618,
+        lng: 121.4592,
+        categoryTags: [`早午餐咖啡`],
+        dishCaption: `森林系溫室咖啡・軟嫩綿密「朵朵鬆餅」`,
+        description: `從捷運新北產業園區站 1 號出口步行約 3 分鐘即可抵達，置身森林系玻璃溫室般綠意盎然的空間，提供 139 元+10% 超高 CP 值下午茶套餐，拍照打卡與味蕾一次滿足。`,
+        dishes: [`軟嫩綿密朵朵鬆餅`, `139元+10% 超高CP值下午茶套餐`],
+        illustration: `greenhouse_pancake`
+      },
+      {
+        id: 23,
+        zoneId: `5`,
+        name: `Pool Pool 242`,
+        address: `新北市新莊區福慧路與新知二路口（機捷新北產業園區站步行約4分）`,
+        phone: `—`,
+        hours: `早午餐與午後聚會時段`,
+        rating: `—`,
+        lat: 25.0628,
+        lng: 121.4565,
+        categoryTags: [`早午餐咖啡`],
+        dishCaption: `波希米亞滑板泳池基地・200元美墨早午餐`,
+        description: `結合白色鐵皮屋、波希米亞織品與復古滑板泳池的潮流祕密基地！不僅空間好拍有個性，餐點份量也誠意十足，200 元左右的價位就能吃得超有飽足感。`,
+        dishes: [`高 CP 值美墨早午餐盤`, `碎 OREO 白醬漢堡`],
+        illustration: `pool_brunch`
+      },
+      {
+        id: 24,
+        zoneId: `5`,
+        name: `典華雅聚 新莊店`,
+        address: `新北市新莊區中央路469號2樓（新莊典華內）`,
+        phone: `—`,
+        hours: `午晚餐粵菜港點時段（鄰近宏匯廣場）`,
+        rating: `—`,
+        lat: 25.0588,
+        lng: 121.4492,
+        categoryTags: [`聚餐饗宴`],
+        dishCaption: `招牌「窯烤櫻桃鴨三吃」& 精緻粵式港點`,
+        description: `典華機構旗下典雅寬敞的粵式港點名店，設有獨立隱密包廂。皮脆肉嫩的窯烤櫻桃鴨三吃與現點游水海鮮深獲長輩與商務客群青睞，餐後還可順遊隔壁宏匯廣場。`,
+        dishes: [`窯烤櫻桃鴨三吃`, `新鮮游水海鮮`, `精緻手工港式點心`],
+        illustration: `roast_duck`
+      },
+      {
+        id: 25,
+        zoneId: `5`,
+        name: `吳記北平餡餅專賣店`,
+        address: `新北市新莊區頭前路60之一號`,
+        phone: `0936-140-252`,
+        hours: `週一–週四 15:00–19:30（週五六日公休）`,
+        rating: `—`,
+        lat: 25.0558,
+        lng: 121.4648,
+        categoryTags: [`銅板小吃`],
+        dishCaption: `皮薄爆汁牛肉餡餅 & 飽滿多料韭菜盒子`,
+        description: `被譽為「電話常打不通」的頭前路排隊傳奇！牛肉餡餅外皮薄脆到連皺摺都不顯厚重，咬下肉汁與清甜青蔥瞬間衝出；巨無霸韭菜盒子塞滿韭菜、粉絲、豆乾與蛋，一顆就超滿足。`,
+        dishes: [`皮薄爆汁牛肉餡餅`, `滿料韭菜盒子`, `蘿蔔絲／高麗菜／爆漿紅豆餡餅`],
+        illustration: `beef_pie`
+      }
+    ];
+
+    // App State (persisted via notebookAppApi)
+    let appState = {
+      selectedZone: 'all',
+      selectedTag: 'all',
+      searchQuery: '',
+      sortMode: 'zone',
+      activeShopId: 1,
+      showRouteLines: true,
+      routeIds: [1, 7, 11, 17, 25], // First-time starter taste preview? Wait: let's start empty for clean persistence or let user build! Let's start empty so the user's own route is strictly theirs, as recommended in shim API ("start empty with clear first-entry prompt").
+      visitedIds: []
+    };
+
+    // Reset starter route to empty for true user workspace state
+    appState.routeIds = [];
+
+    let gmapMode = 'map';
+    let gmapLastSrc = '';
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function calcDistanceKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // Attach computed distance to each shop once
+    SHOPS.forEach(s => {
+      s.distKm = calcDistanceKm(FJU_CENTER.lat, FJU_CENTER.lng, s.lat, s.lng);
+    });
+
+    function getZoneById(zoneId) {
+      return ZONES.find(z => z.id === zoneId) || ZONES[0];
+    }
+
+    function getFilteredShops() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      let list = SHOPS.filter(s => {
+        if (appState.selectedZone !== 'all' && s.zoneId !== appState.selectedZone) return false;
+        if (appState.selectedTag !== 'all' && !s.categoryTags.includes(appState.selectedTag)) return false;
+        if (appState.sortMode === 'routeOnly' && !appState.routeIds.includes(s.id)) return false;
+        if (q) {
+          const haystack = `${s.name} ${s.address} ${s.description} ${s.dishes.join(' ')} ${s.categoryTags.join(' ')}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (appState.sortMode === 'distance') {
+        list = [...list].sort((a, b) => a.distKm - b.distKm);
+      }
+      return list;
+    }
+
+    // Bespoke SVG Culinary Illustration Generator (25 unique compositions using CSS tokens)
+    function renderDishIllustration(type, shopId) {
+      const steam = `
+        <path d="M126 42 Q120 30 128 18" fill="none" stroke="var(--outline)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M158 36 Q152 24 160 12" fill="none" stroke="var(--outline)" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+        <path d="M190 44 Q184 32 192 20" fill="none" stroke="var(--outline)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      `;
+      const backdrop = `<rect x="12" y="10" width="296" height="168" rx="14" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.2"/>`;
+      let art = '';
+
+      switch (type) {
+        case 'steam_cake':
+          art = `
+            <circle cx="160" cy="108" r="56" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <ellipse cx="160" cy="126" rx="76" ry="18" fill="var(--dish-gold)" opacity="0.35"/>
+            <path d="M98 112 Q125 76 160 76 Q195 76 222 112 Q208 132 160 132 Q112 132 98 112 Z" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <path d="M122 104 Q160 88 198 104" fill="none" stroke="var(--dish-cream)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="222" cy="84" r="22" fill="var(--dish-matcha)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M214 82 Q222 73 230 82" fill="none" stroke="var(--dish-cream)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="96" cy="94" r="18" fill="var(--dish-meat-light)" stroke="var(--dish-meat)" stroke-width="1.5"/>
+            <path d="M96 76 L96 110" stroke="var(--dish-cream)" stroke-width="1.5" opacity="0.6"/>
+            ${steam}
+          `;
+          break;
+        case 'industrial_cafe':
+          art = `
+            <rect x="46" y="42" width="228" height="114" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+            <path d="M72 42 L72 24 M248 42 L248 24" stroke="var(--dish-char)" stroke-width="2"/>
+            <polygon points="84,132 144,132 134,88 94,88" fill="var(--dish-choco)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M98 88 Q114 108 130 88" fill="var(--dish-choco)"/>
+            <ellipse cx="114" cy="86" rx="14" ry="7" fill="var(--dish-cream)"/>
+            <rect x="166" y="82" width="54" height="50" rx="8" fill="var(--dish-cream)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M220 92 Q238 92 238 106 Q238 120 220 120" fill="none" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="193" cy="84" rx="22" ry="6" fill="var(--dish-crust-deep)"/>
+            <circle cx="193" cy="84" r="6" fill="var(--dish-cream)" opacity="0.7"/>
+            ${steam}
+          `;
+          break;
+        case 'charcoal_burger':
+          art = `
+            <ellipse cx="110" cy="144" rx="64" ry="12" fill="var(--surface-container-high)"/>
+            <path d="M58 96 Q110 56 162 96 Z" fill="var(--dish-char)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="94" cy="80" r="2" fill="var(--dish-gold)"/><circle cx="114" cy="74" r="2" fill="var(--dish-gold)"/><circle cx="132" cy="82" r="2" fill="var(--dish-gold)"/>
+            <path d="M56 102 Q76 112 96 102 Q116 112 136 102 Q156 112 164 102" fill="none" stroke="var(--dish-herb-bright)" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="62,107 158,107 146,120 112,113 78,120" fill="var(--dish-gold)"/>
+            <rect x="58" y="114" width="104" height="14" rx="6" fill="var(--dish-meat)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="62" y="128" width="96" height="14" rx="6" fill="var(--dish-char)"/>
+            <path d="M188 94 C188 142 268 142 268 94 Z" fill="var(--dish-cream)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="228" cy="94" rx="40" ry="11" fill="var(--dish-broth)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M204 92 Q228 84 252 92" fill="none" stroke="var(--dish-gold)" stroke-width="3"/>
+            <circle cx="220" cy="92" r="5" fill="var(--dish-meat-light)"/>
+            ${steam}
+          `;
+          break;
+        case 'korean_chicken':
+          art = `
+            <ellipse cx="160" cy="134" rx="92" ry="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="122" cy="112" r="22" fill="var(--primary)" stroke="var(--on-primary-container)" stroke-width="2"/>
+            <circle cx="158" cy="100" r="24" fill="var(--dish-crust-deep)" stroke="var(--on-primary-container)" stroke-width="2"/>
+            <circle cx="196" cy="114" r="21" fill="var(--primary)" stroke="var(--on-primary-container)" stroke-width="2"/>
+            <circle cx="144" cy="122" r="19" fill="var(--dish-meat)" stroke="var(--on-primary-container)" stroke-width="1.5"/>
+            <circle cx="178" cy="124" r="18" fill="var(--dish-crust)" stroke="var(--on-primary-container)" stroke-width="1.5"/>
+            <circle cx="152" cy="92" r="2" fill="var(--dish-gold)"/><circle cx="165" cy="98" r="2" fill="var(--dish-gold)"/><circle cx="194" cy="106" r="2" fill="var(--dish-gold)"/>
+            <rect x="234" y="64" width="28" height="58" rx="4" fill="var(--dish-broth)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="234" y="58" width="28" height="12" rx="4" fill="var(--dish-cream)"/>
+          `;
+          break;
+        case 'banquet_hall':
+          art = `
+            <path d="M40 148 L280 148" stroke="var(--secondary)" stroke-width="2"/>
+            <path d="M68 148 L68 58 L252 58 L252 148" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M100 148 C100 94 220 94 220 148" fill="var(--surface-paper)" stroke="var(--secondary)" stroke-width="2"/>
+            <circle cx="160" cy="48" r="16" fill="var(--dish-gold)" opacity="0.85"/>
+            <path d="M132 62 Q160 80 188 62" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+            <ellipse cx="160" cy="136" rx="48" ry="12" fill="var(--dish-meat)" stroke="var(--secondary)" stroke-width="2"/>
+            <circle cx="145" cy="132" r="7" fill="var(--dish-gold)"/><circle cx="175" cy="132" r="7" fill="var(--dish-gold)"/>
+          `;
+          break;
+        case 'beef_pot':
+          art = `
+            <ellipse cx="160" cy="144" rx="86" ry="14" fill="var(--dish-char)"/>
+            <path d="M84 90 C84 148 236 148 236 90 Z" fill="var(--dish-crust-deep)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <ellipse cx="160" cy="90" rx="76" ry="18" fill="var(--dish-broth)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="120" y="80" width="24" height="16" rx="4" fill="var(--dish-meat)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="164" y="82" width="26" height="16" rx="4" fill="var(--dish-meat)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="142" y="92" width="20" height="14" rx="2" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="1"/>
+            <path d="M188 86 Q204 78 214 90" fill="var(--dish-herb-bright)"/>
+            <rect x="70" y="92" width="16" height="8" rx="4" fill="var(--dish-char)"/>
+            <rect x="234" y="92" width="16" height="8" rx="4" fill="var(--dish-char)"/>
+            ${steam}
+          `;
+          break;
+        case 'shao_cake':
+          art = `
+            <ellipse cx="160" cy="138" rx="94" ry="18" fill="var(--surface-container)"/>
+            <circle cx="116" cy="108" r="34" fill="var(--dish-crust)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <circle cx="116" cy="108" r="10" fill="var(--surface-paper)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <circle cx="102" cy="92" r="2" fill="var(--dish-cream)"/><circle cx="132" cy="94" r="2" fill="var(--dish-cream)"/><circle cx="118" cy="128" r="2" fill="var(--dish-cream)"/>
+            <rect x="168" y="84" width="66" height="48" rx="10" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <rect x="178" y="94" width="46" height="28" rx="5" fill="none" stroke="var(--dish-crust-deep)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="201" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="var(--dish-crust-deep)">鳳梨</text>
+          `;
+          break;
+        case 'taro_kueh':
+          art = `
+            <circle cx="160" cy="110" r="60" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <path d="M96 116 Q130 70 182 88 Q200 118 158 132 Q112 134 96 116 Z" fill="var(--dish-taro-light)" stroke="var(--dish-taro)" stroke-width="2.5"/>
+            <rect x="132" y="94" width="14" height="12" rx="2" fill="var(--dish-taro)"/>
+            <rect x="156" y="102" width="12" height="10" rx="2" fill="var(--dish-taro)"/>
+            <circle cx="122" cy="112" r="5" fill="var(--dish-meat)"/>
+            <ellipse cx="206" cy="118" rx="28" ry="18" fill="var(--dish-herb)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M188 118 Q206 108 224 118" fill="none" stroke="var(--dish-herb-bright)" stroke-width="2"/>
+            ${steam}
+          `;
+          break;
+        case 'charcoal_tofu':
+          art = `
+            <rect x="64" y="128" width="192" height="14" rx="4" fill="var(--dish-char)"/>
+            <rect x="86" y="84" width="46" height="42" rx="6" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <rect x="142" y="80" width="46" height="46" rx="6" fill="var(--dish-crust)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <path d="M96 96 L122 114 M152 92 L178 112" stroke="var(--dish-meat)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M204 126 A30 30 0 0 1 248 86 L236 126 Z" fill="var(--dish-meat-light)" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <path d="M208 122 A24 24 0 0 1 242 92 L234 122 Z" fill="var(--dish-cream)"/>
+            <circle cx="110" cy="70" r="3" fill="var(--primary)"/><circle cx="164" cy="64" r="3" fill="var(--primary)"/>
+          `;
+          break;
+        case 'tangyuan_roll':
+          art = `
+            <path d="M68 92 C68 144 182 144 182 92 Z" fill="var(--dish-cream)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <ellipse cx="125" cy="92" rx="57" ry="13" fill="var(--dish-broth)"/>
+            <circle cx="106" cy="92" r="12" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="132" cy="88" r="12" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="144" cy="98" r="11" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="118" cy="84" r="3" fill="var(--dish-herb)"/>
+            <g transform="translate(194,96) rotate(-18)">
+              <rect x="0" y="0" width="66" height="26" rx="10" fill="var(--dish-crust)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+              <line x1="22" y1="0" x2="22" y2="26" stroke="var(--dish-crust-deep)" stroke-width="1.5"/>
+              <line x1="44" y1="0" x2="44" y2="26" stroke="var(--dish-crust-deep)" stroke-width="1.5"/>
+            </g>
+            ${steam}
+          `;
+          break;
+        case 'skewers':
+          art = `
+            <rect x="52" y="132" width="216" height="16" rx="6" fill="var(--dish-char)"/>
+            <line x1="68" y1="126" x2="236" y2="62" stroke="var(--dish-gold)" stroke-width="3"/>
+            <circle cx="116" cy="108" r="12" fill="var(--dish-meat)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="132" y="88" width="22" height="18" rx="5" fill="var(--dish-herb)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="168" cy="88" r="12" fill="var(--dish-meat)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="92" y1="130" x2="256" y2="88" stroke="var(--dish-gold)" stroke-width="3"/>
+            <rect x="144" y="104" width="28" height="18" rx="4" fill="var(--dish-crust)" stroke="var(--dish-crust-deep)" stroke-width="1.5"/>
+            <rect x="184" y="94" width="28" height="18" rx="4" fill="var(--dish-char)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            ${steam}
+          `;
+          break;
+        case 'luwei_bowl':
+          art = `
+            <path d="M84 86 C84 148 236 148 236 86 Z" fill="var(--dish-char)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <ellipse cx="160" cy="86" rx="76" ry="17" fill="var(--dish-crust-deep)"/>
+            <path d="M110 84 Q124 68 140 84 Z" fill="var(--dish-gold)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M148 88 Q162 72 178 88 Z" fill="var(--dish-gold)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="192" cy="84" rx="14" ry="9" fill="var(--dish-cream)" stroke="var(--dish-crust)" stroke-width="1.5"/>
+            <rect x="126" y="90" width="26" height="10" rx="3" fill="var(--dish-crust)" stroke="var(--on-surface)" stroke-width="1"/>
+            <circle cx="162" cy="78" r="3" fill="var(--dish-herb-bright)"/>
+            ${steam}
+          `;
+          break;
+        case 'night_diner':
+          art = `
+            <circle cx="242" cy="48" r="14" fill="var(--dish-gold)" opacity="0.8"/>
+            <circle cx="248" cy="44" r="12" fill="var(--surface-paper)"/>
+            <path d="M62 96 C62 144 166 144 166 96 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="114" cy="96" rx="52" ry="12" fill="var(--dish-broth)"/>
+            <path d="M82 92 Q100 80 114 92 Q128 104 146 92" fill="none" stroke="var(--dish-gold)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M180 132 L254 132 L242 94 L192 94 Z" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <path d="M196 106 L238 106" stroke="var(--dish-herb)" stroke-width="5" stroke-linecap="round"/>
+          `;
+          break;
+        case 'izakaya_grill':
+          art = `
+            <rect x="74" y="42" width="32" height="52" rx="14" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <line x1="90" y1="30" x2="90" y2="42" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="120" y="96" width="128" height="44" rx="6" fill="var(--dish-char)"/>
+            <line x1="128" y1="96" x2="240" y2="96" stroke="var(--outline)" stroke-width="4" stroke-dasharray="10 6"/>
+            <line x1="112" y1="84" x2="254" y2="84" stroke="var(--dish-crust)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="144" y="76" width="18" height="16" rx="3" fill="var(--dish-meat)"/>
+            <rect x="172" y="76" width="18" height="16" rx="3" fill="var(--dish-meat)"/>
+            <rect x="200" y="76" width="18" height="16" rx="3" fill="var(--dish-meat)"/>
+            ${steam}
+          `;
+          break;
+        case 'craft_tea':
+          art = `
+            <polygon points="104,54 152,54 144,142 112,142" fill="var(--dish-cream)" stroke="var(--on-surface)" stroke-width="2"/>
+            <polygon points="107,84 149,84 144,142 112,142" fill="var(--dish-broth)"/>
+            <circle cx="122" cy="130" r="5" fill="var(--dish-char)"/><circle cx="134" cy="132" r="5" fill="var(--dish-char)"/><circle cx="128" cy="120" r="5" fill="var(--dish-char)"/>
+            <line x1="128" y1="32" x2="128" y2="110" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="178,60 226,60 218,142 186,142" fill="var(--dish-gold)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M174 60 Q202 36 230 60 Z" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="1.5"/>
+            <circle cx="202" cy="44" r="5" fill="var(--dish-herb)"/>
+          `;
+          break;
+        case 'pasta_garden':
+          art = `
+            <circle cx="242" cy="54" r="18" fill="var(--dish-herb-bright)" opacity="0.45"/>
+            <circle cx="258" cy="68" r="14" fill="var(--dish-herb)" opacity="0.4"/>
+            <ellipse cx="154" cy="114" rx="84" ry="38" fill="var(--surface-paper)" stroke="var(--outline)" stroke-width="2"/>
+            <ellipse cx="154" cy="112" rx="64" ry="26" fill="var(--dish-broth)" opacity="0.85"/>
+            <path d="M112 110 Q132 96 154 110 Q176 124 196 110" fill="none" stroke="var(--dish-gold)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M122 118 Q150 104 186 118" fill="none" stroke="var(--dish-cream)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="144" cy="100" r="10" fill="var(--dish-cream)" stroke="var(--dish-crust)" stroke-width="1.5"/>
+            <path d="M168 96 Q184 86 186 102" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+          `;
+          break;
+        case 'taro_noodle':
+          art = `
+            <path d="M68 88 C68 144 176 144 176 88 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="122" cy="88" rx="54" ry="13" fill="var(--dish-cream)"/>
+            <rect x="96" y="76" width="22" height="18" rx="4" fill="var(--dish-taro-light)" stroke="var(--dish-taro)" stroke-width="1.5"/>
+            <path d="M124 88 Q144 76 156 90" fill="none" stroke="var(--surface-paper)" stroke-width="3"/>
+            <ellipse cx="222" cy="118" rx="44" ry="22" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="1.8"/>
+            <ellipse cx="212" cy="114" rx="18" ry="11" fill="var(--dish-gold)" stroke="var(--dish-crust)" stroke-width="1.5"/>
+            <ellipse cx="234" cy="118" rx="16" ry="10" fill="var(--dish-gold)" stroke="var(--dish-crust)" stroke-width="1.5"/>
+            ${steam}
+          `;
+          break;
+        case 'hotpot_feast':
+          art = `
+            <circle cx="124" cy="108" r="50" fill="var(--dish-char)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M124 62 A46 46 0 0 0 124 154 Z" fill="var(--primary)"/>
+            <path d="M124 62 A46 46 0 0 1 124 154 Z" fill="var(--dish-cream)"/>
+            <circle cx="144" cy="100" r="11" fill="var(--dish-cream)" stroke="var(--dish-crust)" stroke-width="1.5"/>
+            <circle cx="136" cy="90" r="4" fill="var(--dish-cream)" stroke="var(--dish-crust)" stroke-width="1"/>
+            <circle cx="152" cy="90" r="4" fill="var(--dish-cream)" stroke="var(--dish-crust)" stroke-width="1"/>
+            <rect x="192" y="74" width="76" height="62" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="202" y="84" width="56" height="12" rx="5" fill="var(--dish-meat)"/>
+            <rect x="202" y="100" width="56" height="12" rx="5" fill="var(--dish-meat-light)"/>
+            <rect x="202" y="116" width="56" height="12" rx="5" fill="var(--dish-meat)"/>
+          `;
+          break;
+        case 'bistro_cocktail':
+          art = `
+            <polygon points="88,68 148,68 118,108" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="118" y1="108" x2="118" y2="144" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <line x1="98" y1="144" x2="138" y2="144" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="142" cy="68" r="9" fill="var(--dish-herb-bright)"/>
+            <ellipse cx="212" cy="122" rx="52" ry="20" fill="var(--surface-paper)" stroke="var(--outline)" stroke-width="1.8"/>
+            <circle cx="204" cy="116" r="14" fill="var(--dish-crust)"/>
+            <path d="M214 114 Q230 100 240 118" fill="var(--dish-herb)"/>
+          `;
+          break;
+        case 'egg_bun':
+          art = `
+            <rect x="74" y="64" width="96" height="80" rx="8" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M84 64 L160 64 L154 116 L90 116 Z" fill="var(--dish-crust)"/>
+            <path d="M90 88 Q122 104 154 88" fill="none" stroke="var(--dish-gold)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M92 98 Q122 110 152 98" fill="none" stroke="var(--dish-meat-light)" stroke-width="5"/>
+            <rect x="192" y="76" width="54" height="62" rx="10" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="198" y="92" width="42" height="36" rx="4" fill="var(--dish-choco)"/>
+            <ellipse cx="219" cy="92" rx="21" ry="6" fill="var(--dish-cream)"/>
+          `;
+          break;
+        case 'sky_teppan':
+          art = `
+            <rect x="44" y="30" width="232" height="84" rx="8" fill="var(--dish-sky)" opacity="0.65"/>
+            <rect x="64" y="74" width="22" height="40" fill="var(--dish-sky-deep)" opacity="0.45"/>
+            <rect x="94" y="54" width="26" height="60" fill="var(--dish-sky-deep)" opacity="0.55"/>
+            <rect x="206" y="60" width="28" height="54" fill="var(--dish-sky-deep)" opacity="0.5"/>
+            <rect x="54" y="114" width="212" height="38" rx="6" fill="var(--dish-char)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="108" y="102" width="52" height="24" rx="4" fill="var(--dish-meat)" stroke="var(--dish-crust-deep)" stroke-width="1.5"/>
+            <path d="M178 106 Q198 94 210 112" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/>
+            ${steam}
+          `;
+          break;
+        case 'greenhouse_pancake':
+          art = `
+            <path d="M62 72 L160 30 L258 72" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <line x1="160" y1="30" x2="160" y2="72" stroke="var(--tertiary)" stroke-width="1.5" opacity="0.5"/>
+            <ellipse cx="160" cy="138" rx="78" ry="16" fill="var(--surface-container)"/>
+            <ellipse cx="136" cy="116" rx="34" ry="18" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <ellipse cx="182" cy="110" rx="34" ry="20" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <circle cx="158" cy="88" r="14" fill="var(--dish-cream)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="242" cy="114" r="18" fill="var(--dish-herb)" opacity="0.7"/>
+          `;
+          break;
+        case 'pool_brunch':
+          art = `
+            <rect x="44" y="34" width="232" height="68" rx="34" fill="var(--dish-sky)" stroke="var(--dish-sky-deep)" stroke-width="2"/>
+            <path d="M74 68 Q116 56 160 68 Q204 80 246 68" fill="none" stroke="var(--surface-paper)" stroke-width="2.5" opacity="0.75"/>
+            <ellipse cx="160" cy="126" rx="74" ry="26" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M116 116 Q146 88 176 116 Z" fill="var(--dish-char)"/>
+            <rect x="116" y="116" width="60" height="8" rx="3" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="1"/>
+            <rect x="116" y="124" width="60" height="10" rx="4" fill="var(--dish-meat)"/>
+            <circle cx="200" cy="122" r="10" fill="var(--dish-gold)"/>
+          `;
+          break;
+        case 'roast_duck':
+          art = `
+            <circle cx="160" cy="108" r="62" fill="var(--surface-paper)" stroke="var(--secondary)" stroke-width="2"/>
+            <circle cx="160" cy="108" r="52" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+            <ellipse cx="156" cy="104" rx="38" ry="22" fill="var(--dish-crust-deep)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M126 100 Q156 88 186 100" fill="none" stroke="var(--dish-gold)" stroke-width="2.5"/>
+            <circle cx="122" cy="134" r="12" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="198" cy="134" r="12" fill="var(--dish-cream)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="150" y="132" width="22" height="12" rx="4" fill="var(--dish-herb)"/>
+          `;
+          break;
+        case 'beef_pie':
+        default:
+          art = `
+            <ellipse cx="160" cy="140" rx="92" ry="15" fill="var(--surface-container-high)"/>
+            <ellipse cx="122" cy="112" rx="46" ry="30" fill="var(--dish-gold)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <path d="M102 98 Q122 88 142 98" fill="none" stroke="var(--dish-crust-deep)" stroke-width="2"/>
+            <circle cx="144" cy="112" r="10" fill="var(--dish-broth)" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M174 128 Q210 72 248 128 Z" fill="var(--dish-crust)" stroke="var(--dish-crust-deep)" stroke-width="2.5"/>
+            <path d="M188 122 L234 122" stroke="var(--dish-herb)" stroke-width="5" stroke-linecap="round"/>
+            ${steam}
+          `;
+          break;
+      }
+
+      return `<svg viewBox="0 0 320 188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${backdrop}${art}</svg>`;
+    }
+
+    function cleanAddress(a) {
+      return String(a).replace(/[（(].*?[）)]/g, '').trim();
+    }
+
+    function shopQuery(s) {
+      return `${s.name} ${cleanAddress(s.address)}`;
+    }
+
+    function getActiveShop() {
+      return SHOPS.find(s => s.id === appState.activeShopId) || SHOPS[0];
+    }
+
+    function updateGoogleMap() {
+      const frame = document.getElementById('gmap-frame');
+      if (!frame) return;
+      const shop = getActiveShop();
+      let src, openUrl, label;
+
+      if (gmapMode === 'area') {
+        src = 'https://www.google.com/maps?q=' + encodeURIComponent('輔仁大學') + '&hl=zh-TW&z=14&output=embed';
+        openUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('輔仁大學');
+        label = '<strong>輔仁大學周邊</strong>・新莊五大美食圈的輻射中心';
+      } else if (gmapMode === 'street') {
+        src = `https://www.google.com/maps?layer=c&cbll=${shop.lat},${shop.lng}&cbp=12,0,0,0,0&hl=zh-TW&output=svembed`;
+        openUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${shop.lat},${shop.lng}`;
+        label = `<strong>${shop.id}. ${shop.name}</strong>・街景（可拖曳轉向、點箭頭前進）`;
+      } else {
+        src = 'https://www.google.com/maps?q=' + encodeURIComponent(shopQuery(shop)) + '&hl=zh-TW&z=17&output=embed';
+        openUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(shopQuery(shop));
+        label = `<strong>${shop.id}. ${shop.name}</strong>・${cleanAddress(shop.address)}`;
+      }
+
+      if (src !== gmapLastSrc) {
+        frame.src = src;
+        gmapLastSrc = src;
+      }
+      const openEl = document.getElementById('gmap-open');
+      if (openEl) openEl.href = openUrl;
+      const nowEl = document.getElementById('gmap-now');
+      if (nowEl) nowEl.innerHTML = label;
+      document.querySelectorAll('.gmap-tab').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.gmode === gmapMode));
+      });
+    }
+
+    function setGmapMode(mode) {
+      gmapMode = mode;
+      updateGoogleMap();
+    }
+
+    function initMap() {
+      updateGoogleMap();
+    }
+
+    function renderMapMarkers(visibleShops) {
+      const pinsEl = document.getElementById('gmap-pins');
+      if (pinsEl) {
+        pinsEl.innerHTML = visibleShops.map(shop => {
+          const zone = getZoneById(shop.zoneId);
+          const isActive = shop.id === appState.activeShopId;
+          return `<button type="button" class="gmap-pin ${isActive ? 'is-active' : ''}" style="background-color: var(${zone.colorVar});" title="${shop.name}（${zone.shortName}・距輔大 ${shop.distKm.toFixed(1)} km）" aria-label="${shop.id}. ${shop.name}" onclick="selectShop(${shop.id}, false)">${shop.id}</button>`;
+        }).join('');
+      }
+
+      // Google Maps directions link for the saved route (needs >= 2 stops)
+      const routeEl = document.getElementById('gmap-route');
+      if (routeEl) {
+        const stops = appState.routeIds.map(id => SHOPS.find(s => s.id === id)).filter(Boolean).slice(0, 10);
+        if (stops.length >= 2) {
+          const q = s => encodeURIComponent(shopQuery(s));
+          const mid = stops.slice(1, -1).map(q).join('%7C');
+          routeEl.href = 'https://www.google.com/maps/dir/?api=1&travelmode=walking'
+            + '&origin=' + q(stops[0])
+            + '&destination=' + q(stops[stops.length - 1])
+            + (mid ? '&waypoints=' + mid : '');
+          routeEl.hidden = false;
+        } else {
+          routeEl.hidden = true;
+        }
+      }
+      updateGoogleMap();
+    }
+
+    function fitMapToVisible() {
+      setGmapMode('area');
+    }
+
+    function renderSpotlight() {
+      const shop = SHOPS.find(s => s.id === appState.activeShopId) || SHOPS[0];
+      if (!shop) return;
+      const zone = getZoneById(shop.zoneId);
+
+      const illEl = document.getElementById('spotlight-illustration');
+      if (illEl) illEl.innerHTML = renderDishIllustration(shop.illustration, shop.id);
+
+      const badgeEl = document.getElementById('spotlight-zone-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `${zone.code} · ${zone.name}`;
+        badgeEl.style.backgroundColor = `var(${zone.bgVar})`;
+        badgeEl.style.color = `var(${zone.colorVar})`;
+      }
+
+      const nameEl = document.getElementById('spotlight-name');
+      if (nameEl) nameEl.textContent = `${shop.id}. ${shop.name}`;
+
+      const metaEl = document.getElementById('spotlight-meta');
+      if (metaEl) {
+        const ratingPart = shop.rating !== '—' ? `<span>· ★ ${shop.rating}</span>` : '';
+        const phonePart = shop.phone !== '—' ? `<div class="meta-line"><strong>電話：</strong><span>${shop.phone}</span></div>` : '';
+        metaEl.innerHTML = `
+          <div class="meta-line"><strong>地址：</strong><span>${shop.address}</span></div>
+          ${phonePart}
+          <div class="meta-line"><strong>時段：</strong><span>${shop.hours}</span></div>
+          <div class="meta-line"><strong>距離：</strong><span>距輔大輻射中心約 ${shop.distKm.toFixed(1)} km ${ratingPart}</span></div>
+        `;
+      }
+
+      const descEl = document.getElementById('spotlight-desc');
+      if (descEl) descEl.textContent = shop.description;
+
+      const dishEl = document.getElementById('spotlight-dishes');
+      if (dishEl) dishEl.innerHTML = `<strong>必點推薦：</strong>${shop.dishes.join('、')}`;
+
+      const routeBtn = document.getElementById('spotlight-route-btn');
+      if (routeBtn) {
+        const inRoute = appState.routeIds.includes(shop.id);
+        routeBtn.textContent = inRoute ? '已加入路線 ✓' : '加入吃貨路線';
+        routeBtn.className = inRoute ? 'btn-ghost btn-sm' : 'btn-primary btn-sm';
+      }
+    }
+
+    function renderRoutePlanner() {
+      const container = document.getElementById('route-list-container');
+      const countEl = document.getElementById('kpi-route-count');
+      const noteEl = document.getElementById('kpi-route-note');
+      const toggleBtn = document.getElementById('btn-toggle-route-lines');
+
+      if (countEl) countEl.textContent = String(appState.routeIds.length);
+      if (noteEl) {
+        const visitedCount = appState.visitedIds.filter(id => appState.routeIds.includes(id)).length;
+        noteEl.textContent = appState.routeIds.length === 0
+          ? `點擊卡片加入第一站`
+          : `已完成 ${visitedCount} / ${appState.routeIds.length} 站`;
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = appState.showRouteLines ? '隱藏路線連線' : '顯示路線連線';
+      }
+
+      if (!container) return;
+      if (appState.routeIds.length === 0) {
+        container.innerHTML = `
+          <div class="route-empty">
+            尚未加入任何吃貨據點。<br>點擊任一店家的「加入路線」，即可建立跨區美食散步清單並自動保存。
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHtml = appState.routeIds.map((id, idx) => {
+        const shop = SHOPS.find(s => s.id === id);
+        if (!shop) return '';
+        const zone = getZoneById(shop.zoneId);
+        const isVisited = appState.visitedIds.includes(id);
+        return `
+          <li class="route-item ${isVisited ? 'is-visited' : ''}">
+            <div class="route-item-left">
+              <input type="checkbox" class="route-check" ${isVisited ? 'checked' : ''} aria-label="標記 ${shop.name} 為已品嚐" onchange="toggleVisited(${id})">
+              <span class="zone-dot" style="background-color: var(${zone.colorVar});"></span>
+              <span class="route-item-name" onclick="selectShop(${id}, true)" title="在地圖上定位 ${shop.name}">${idx + 1}. ${shop.name}</span>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" style="min-height: 28px; padding: 0 8px;" onclick="toggleRoute(${id})" aria-label="從路線移除 ${shop.name}">移除</button>
+          </li>
+        `;
+      }).join('');
+
+      container.innerHTML = `<ul class="route-list">${itemsHtml}</ul>`;
+    }
+
+    function renderDirectory(visibleShops) {
+      const container = document.getElementById('directory-container');
+      const kpiCount = document.getElementById('kpi-visible-count');
+      const kpiNote = document.getElementById('kpi-visible-note');
+
+      if (kpiCount) kpiCount.textContent = String(visibleShops.length);
+      if (kpiNote) kpiNote.textContent = visibleShops.length === 25 ? `目前顯示全部 25 家` : `篩選後共 ${visibleShops.length} 家`;
+
+      if (!container) return;
+      if (visibleShops.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 style="margin:0; font-family: var(--font-headline);">找不到符合條件的店家</h3>
+            <p style="margin:0; color: var(--on-surface-variant);">請嘗試清除關鍵字或切換回「全部 5 區」與「不限主題」。</p>
+            <button type="button" class="btn-primary" onclick="resetAllFilters()">顯示全部 25 家名店</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.sortMode === 'distance' || appState.sortMode === 'routeOnly') {
+        const title = appState.sortMode === 'distance'
+          ? `依距離輔仁大學由近到遠排序（共 ${visibleShops.length} 家）`
+          : `我的新莊吃貨路線（共 ${visibleShops.length} 家）`;
+        container.innerHTML = `
+          <section class="zone-section">
+            <div class="zone-header">
+              <div>
+                <div class="zone-kicker" style="color: var(--primary);">CURATED SELECTION</div>
+                <h2 class="zone-title">${title}</h2>
+              </div>
+            </div>
+            <div class="card-grid">
+              ${visibleShops.map(renderShopCard).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      // Grouped by the 5 Zones
+      const sectionsHtml = ZONES.map(zone => {
+        const zoneShops = visibleShops.filter(s => s.zoneId === zone.id);
+        if (zoneShops.length === 0) return '';
+        return `
+          <section class="zone-section" id="zone-sec-${zone.id}">
+            <div class="zone-header">
+              <div>
+                <div class="zone-kicker" style="color: var(${zone.colorVar});">${zone.code} · ${zone.geoRange}</div>
+                <h2 class="zone-title">${zone.name}</h2>
+                <p class="zone-summary">${zone.summary}</p>
+              </div>
+              <span class="badge-emerald">本區顯示 ${zoneShops.length} 家</span>
+            </div>
+            <div class="card-grid">
+              ${zoneShops.map(renderShopCard).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML = sectionsHtml;
+    }
+
+    function renderShopCard(shop) {
+      const zone = getZoneById(shop.zoneId);
+      const isSelected = shop.id === appState.activeShopId;
+      const inRoute = appState.routeIds.includes(shop.id);
+      const ratingBadge = shop.rating !== '—' ? `<span class="shop-rating">★ ${shop.rating}</span>` : `<span class="shop-rating">約 ${shop.distKm.toFixed(1)} km</span>`;
+      const dishesHtml = shop.dishes.map(d => `<span class="badge-dish">${d}</span>`).join('');
+
+      return `
+        <article class="shop-card ${isSelected ? 'is-selected' : ''}" id="shop-card-${shop.id}">
+          <div class="shop-illustration">
+            ${renderDishIllustration(shop.illustration, shop.id)}
+          </div>
+          <div class="shop-caption-bar">
+            <span>${shop.dishCaption}</span>
+            <span style="color: var(${zone.colorVar});">${zone.shortName}</span>
+          </div>
+          <div class="shop-body">
+            <div class="shop-title-row">
+              <h3 class="shop-name">${shop.id}. ${shop.name}</h3>
+              ${ratingBadge}
+            </div>
+            <div class="shop-address">
+              <span>${shop.address}</span>
+            </div>
+            <p class="shop-desc">${shop.description}</p>
+            <div class="shop-dishes">${dishesHtml}</div>
+            <div class="shop-actions">
+              <button type="button" class="btn-secondary btn-sm" onclick="selectShop(${shop.id}, true)">
+                在地圖定位
+              </button>
+              <button type="button" class="${inRoute ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="toggleRoute(${shop.id})">
+                ${inRoute ? '已加入路線 ✓' : '+ 加入路線'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAppendixTable() {
+      const tbody = document.getElementById('appendix-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = ZONES.map((zone, idx) => {
+        const shopsInZone = SHOPS.filter(s => s.zoneId === zone.id);
+        const btns = shopsInZone.map(s => `<button type="button" class="table-shop-link" onclick="selectShop(${s.id}, true)">${s.id}. ${s.name}</button>`).join('');
+        return `
+          <tr>
+            <td><strong style="color: var(${zone.colorVar});">${idx + 1}. ${zone.name}</strong></td>
+            <td>${zone.geoRange}</td>
+            <td>${btns}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function refreshAll(panMap) {
+      const visible = getFilteredShops();
+      renderDirectory(visible);
+      renderSpotlight();
+      renderRoutePlanner();
+      renderMapMarkers(visible);
+    }
+
+    // Hoisted Event Handlers
+    function selectZone(zoneId) {
+      appState.selectedZone = zoneId;
+      document.querySelectorAll('[data-zone]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.zone === zoneId);
+      });
+      const visible = getFilteredShops();
+      if (visible.length > 0 && !visible.some(s => s.id === appState.activeShopId)) {
+        appState.activeShopId = visible[0].id;
+      }
+      refreshAll(true);
+      persistState();
+    }
+
+    function selectTag(tag) {
+      appState.selectedTag = tag;
+      document.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tag === tag);
+      });
+      const visible = getFilteredShops();
+      if (visible.length > 0 && !visible.some(s => s.id === appState.activeShopId)) {
+        appState.activeShopId = visible[0].id;
+      }
+      refreshAll(true);
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      refreshAll(false);
+    }
+
+    function handleSortChange(val) {
+      appState.sortMode = val;
+      refreshAll(true);
+      persistState();
+    }
+
+    function resetAllFilters() {
+      appState.selectedZone = 'all';
+      appState.selectedTag = 'all';
+      appState.searchQuery = '';
+      appState.sortMode = 'zone';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      const sortEl = document.getElementById('sort-select');
+      if (sortEl) sortEl.value = 'zone';
+      document.querySelectorAll('[data-zone]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.zone === 'all'));
+      document.querySelectorAll('[data-tag]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.tag === 'all'));
+      refreshAll(true);
+      persistState();
+    }
+
+    function selectShop(shopId, scrollAndPan) {
+      appState.activeShopId = shopId;
+      const shop = SHOPS.find(s => s.id === shopId);
+      if (gmapMode === 'area') gmapMode = 'map';
+      if (shop && scrollAndPan) {
+        const mapCard = document.querySelector('.explorer-workspace');
+        if (mapCard) mapCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      refreshAll(false);
+      persistState();
+    }
+
+    function toggleRoute(shopId) {
+      const idx = appState.routeIds.indexOf(shopId);
+      if (idx === -1) {
+        appState.routeIds.push(shopId);
+      } else {
+        appState.routeIds.splice(idx, 1);
+      }
+      const msgEl = document.getElementById('route-feedback');
+      if (msgEl) msgEl.textContent = '';
+      refreshAll(false);
+      persistState();
+    }
+
+    function toggleRouteForSpotlight() {
+      toggleRoute(appState.activeShopId);
+    }
+
+    function toggleVisited(shopId) {
+      const idx = appState.visitedIds.indexOf(shopId);
+      if (idx === -1) {
+        appState.visitedIds.push(shopId);
+      } else {
+        appState.visitedIds.splice(idx, 1);
+      }
+      renderRoutePlanner();
+      persistState();
+    }
+
+    function toggleRouteLines() {
+      appState.showRouteLines = !appState.showRouteLines;
+      renderRoutePlanner();
+      renderMapMarkers(getFilteredShops());
+      persistState();
+    }
+
+    function clearRouteConfirmed(btn) {
+      const msgEl = document.getElementById('route-feedback');
+      if (appState.routeIds.length === 0) {
+        if (msgEl) msgEl.textContent = '目前路線清單已經是空的。';
+        return;
+      }
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再次點擊清空';
+        if (msgEl) msgEl.textContent = '請再點擊一次「再次點擊清空」以確認移除全部據點。';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '清空';
+      appState.routeIds = [];
+      appState.visitedIds = [];
+      if (msgEl) msgEl.textContent = '已清空吃貨路線清單。';
+      refreshAll(false);
+      persistState();
+    }
+
+    function exportRouteText() {
+      const msgEl = document.getElementById('route-feedback');
+      if (appState.routeIds.length === 0) {
+        if (msgEl) msgEl.textContent = '請先將至少 1 家美食加入路線，再進行匯出。';
+        return;
+      }
+      const lines = [
+        `新莊美食地圖 — 我的吃貨路線清單`,
+        `====================================`,
+        ...appState.routeIds.map((id, i) => {
+          const s = SHOPS.find(x => x.id === id);
+          if (!s) return '';
+          const z = getZoneById(s.zoneId);
+          const done = appState.visitedIds.includes(id) ? '[已造訪]' : '[待品嚐]';
+          return `${i + 1}. ${done} ${s.name}（${z.shortName}）\n   地址：${s.address}\n   必吃：${s.dishes.join('、')}`;
+        })
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'xinzhuang-food-route.txt'
+        });
+        if (msgEl) msgEl.textContent = '已匯出專屬行程文字檔 xinzhuang-food-route.txt。';
+      } else {
+        if (msgEl) msgEl.textContent = '已整理共 ' + appState.routeIds.length + ' 站行程。';
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedZone: appState.selectedZone,
+            selectedTag: appState.selectedTag,
+            sortMode: appState.sortMode,
+            activeShopId: appState.activeShopId,
+            showRouteLines: appState.showRouteLines,
+            routeIds: appState.routeIds,
+            visitedIds: appState.visitedIds
+          });
+        } catch (err) {
+          // Safe ignore in offline preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedZone) appState.selectedZone = saved.selectedZone;
+            if (saved.selectedTag) appState.selectedTag = saved.selectedTag;
+            if (saved.sortMode) appState.sortMode = saved.sortMode;
+            if (typeof saved.activeShopId === 'number') appState.activeShopId = saved.activeShopId;
+            if (typeof saved.showRouteLines === 'boolean') appState.showRouteLines = saved.showRouteLines;
+            if (Array.isArray(saved.routeIds)) appState.routeIds = saved.routeIds;
+            if (Array.isArray(saved.visitedIds)) appState.visitedIds = saved.visitedIds;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      // Sync restored filter UI controls
+      document.querySelectorAll('[data-zone]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.zone === appState.selectedZone);
+      });
+      document.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tag === appState.selectedTag);
+      });
+      const sortEl = document.getElementById('sort-select');
+      if (sortEl) sortEl.value = appState.sortMode;
+
+      initMap();
+      renderAppendixTable();
+      refreshAll(true);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
